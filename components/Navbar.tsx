@@ -24,7 +24,7 @@ export default function Navbar({ profile }: { profile: Profile | null }) {
   const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const close = () => setOpen(false);
-  if (pathname === "/login" || pathname === "/register") return null;
+  if (pathname === "/login" || pathname === "/register" || pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   const navigation = links.map(({ href, label, icon: Icon, color }) => (
     <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}
@@ -33,7 +33,7 @@ export default function Navbar({ profile }: { profile: Profile | null }) {
     </Link>
   ));
   const account = profile ? <>
-    <span className="text-xs text-gray-300 truncate max-w-24" title={profile.handle}>@{profile.handle}</span>
+    <Link href="/profile" onClick={close} className="text-xs text-gray-300 truncate max-w-24 hover:text-emerald-400" title={profile.handle}>@{profile.handle}</Link>
     {profile.role === "admin" && <Link className={action} href="/admin" onClick={close}><Lock size={14} /> ADMIN</Link>}
     <form action={signOut} onSubmit={close}><button className="text-xs text-gray-300 hover:text-emerald-400 whitespace-nowrap">Sign Out</button></form>
   </> : <>

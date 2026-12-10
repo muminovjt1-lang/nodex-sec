@@ -10,6 +10,7 @@ const responses: Record<string, string> = {
   already_solved: "You already solved this challenge.",
   incorrect: "Flag rejected. Check your answer and try again.",
   invalid: "Enter a flag of 1–256 characters.",
+  restricted: "This account is restricted from submitting flags.",
   unavailable: "This challenge is unavailable.",
   rate_limited: "Too many attempts. Wait a minute before trying again.",
 };

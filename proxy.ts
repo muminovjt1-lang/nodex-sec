@@ -31,8 +31,8 @@ export async function proxy(request: NextRequest) {
   const { data: { user } } = await db.auth.getUser();
   if (!admin) return response;
   if (!user) return go("/login", response);
-  const { data: profile } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  return profile?.role === "admin" ? response : go("/", response);
+  const { data: isAdmin } = await db.rpc("is_admin");
+  return isAdmin === true ? response : go("/", response);
 }
 
 export const config = {

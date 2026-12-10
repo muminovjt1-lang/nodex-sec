@@ -11,7 +11,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     <form action={action} className="grid gap-3">
       {register && <>
         <label>Full Name<input name="full_name" autoComplete="name" maxLength={100} required /></label>
-        <label>Handle<input name="handle" autoComplete="username" pattern="[A-Za-z0-9_]{3,24}" title="3–24 letters, digits, or underscores" maxLength={24} required /></label>
+        <label>Operator Handle (Nickname)<input name="handle" placeholder="e.g., zen0x" autoComplete="username" pattern="[A-Za-z0-9_]{3,24}" title="Use 3–24 letters, digits, or underscores. Email addresses are invalid handles." maxLength={24} required /></label>
       </>}
       <label>Email address<input name="email" type="email" autoComplete={register ? "email" : "username"} maxLength={254} required /></label>
       <label>Password<input name="password" type={show ? "text" : "password"} autoComplete={register ? "new-password" : "current-password"} minLength={register ? 8 : undefined} maxLength={128} required /></label>

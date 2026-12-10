@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { database } from "./supabase/server";
 
 export const categories = ["Web", "Crypto", "Forensics", "Reverse", "Pwn", "OSINT"] as const;
-export const difficulties = ["Easy", "Medium", "Hard"] as const;
+export const difficulties = ["Easy", "Medium", "Hard", "Insane"] as const;
 export const challengeFields = "id,title,category,difficulty,points,description,hint,artifact_url,is_active";
 
 export type Challenge = {
@@ -16,7 +16,7 @@ export const viewer = cache(async () => {
   const db = await database();
   const user = db ? (await db.auth.getUser()).data.user : null;
   const profile = db && user
-    ? (await db.from("profiles").select("id, handle, role, bal").eq("id", user.id).maybeSingle()).data
+    ? (await db.from("profiles").select("*").eq("id", user.id).maybeSingle()).data
     : null;
   return { db, user, profile };
 });
@@ -24,8 +24,8 @@ export const viewer = cache(async () => {
 export async function requireAdmin() {
   const { db, user, profile } = await viewer();
   if (!db || !user) redirect("/login");
-  if (profile?.role !== "admin") redirect("/");
-  return { db, user };
+  if (profile?.role !== "admin" || (profile.account_status && profile.account_status !== "active")) redirect("/");
+  return { db, user, profile };
 }
 
 export function formText(form: FormData, field: string) {
@@ -35,4 +35,8 @@ export function formText(form: FormData, field: string) {
 
 export function validId(value: string) {
   return /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
+}
+
+export function validHandle(handle: string) {
+  return /^[a-z0-9_]{3,24}$/.test(handle);
 }

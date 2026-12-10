@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { database } from "@/lib/supabase/server";
-import { formText } from "@/lib/data";
+import { formText, validHandle } from "@/lib/data";
 
 export type AuthResult = { message: string; success?: boolean };
 
@@ -16,15 +16,20 @@ export async function authenticate(mode: "login" | "register", _previous: AuthRe
     return { message: "Enter a valid email and password." };
   }
   if (mode === "login") {
-    const { error } = await db.auth.signInWithPassword({ email, password });
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
     if (error) return { message: "Sign-in failed. Check your credentials and confirm your email." };
+    const { data: profile } = await db.from("profiles").select("*").eq("id", data.user.id).maybeSingle();
+    if (profile?.account_status && profile.account_status !== "active") {
+      await db.auth.signOut({ scope: "local" });
+      return { message: "This account is restricted. Contact a club administrator." };
+    }
     redirect("/tasks");
   }
 
   const fullName = formText(form, "full_name");
   const handle = formText(form, "handle").toLowerCase();
-  if (!fullName || fullName.length > 100 || !/^[a-z0-9_]{3,24}$/.test(handle)) {
-    return { message: "Enter your name and a handle with 3–24 letters, digits, or underscores." };
+  if (!fullName || fullName.length > 100 || !validHandle(handle)) {
+    return { message: "Enter your name and an operator nickname with 3–24 letters, digits, or underscores. Email addresses are invalid handles." };
   }
   if (password.length < 8 || password !== form.get("repeat_password")) {
     return { message: "Use at least eight characters and enter the same password twice." };

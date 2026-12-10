@@ -3,8 +3,15 @@ import { Layers, Terminal, Terminal as TerminalIcon, UserCheck, Wrench } from "l
 import CyberTerminal from "@/components/CyberTerminal";
 import ThreatFeed from "@/components/ThreatFeed";
 import RankingsTable from "@/components/RankingsTable";
+import BroadcastRefresh from "@/components/BroadcastRefresh";
 import ScrollTop from "@/components/ScrollTop";
 import { viewer } from "@/lib/data";
+
+const priorities: Record<string, { order: number; classes: string }> = {
+  info: { order: 1, classes: "border-cyan-500/40 bg-cyan-950/30 text-cyan-200" },
+  warning: { order: 2, classes: "border-amber-500/40 bg-amber-950/20 text-amber-300" },
+  alert: { order: 3, classes: "border-rose-500/40 bg-rose-950/30 text-rose-200" },
+};
 
 const teamData = [
   {
@@ -24,21 +31,24 @@ const teamData = [
 export default async function Home() {
   const { db } = await viewer();
   const [announcements, kaliTools] = db ? await Promise.all([
-    db.from("announcements").select("id,message").eq("is_active", true).order("created_at", { ascending: false }).limit(3),
-    db.from("tools").select("id,name,description,url").eq("collection", "kali").order("name"),
+    db.from("announcements").select("*").eq("is_active", true).order("created_at", { ascending: false }),
+    db.from("tools").select("*").eq("collection", "kali").order("name"),
   ]) : [null, null];
   const { data: announcementRows } = announcements ?? { data: null };
   const { data: toolRows } = kaliTools ?? { data: null };
+  const topAnnouncements = announcementRows?.toSorted((a, b) => (priorities[b.priority]?.order ?? 1) - (priorities[a.priority]?.order ?? 1)).slice(0, 3);
+  const tools = toolRows?.toSorted((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
   return (
     <>
+      <BroadcastRefresh />
       <section className="relative pt-12 pb-16 px-6 max-w-7xl mx-auto text-center z-10">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/30 text-emerald-400 text-xs mb-8 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
           <span>NODEX CYBER LABS ONLINE v4.2 // SECURE KERNEL ACTIVE</span>
         </div>
 
-        {announcementRows?.map(({ id, message }) => (
-          <div key={id} className="mb-6 p-4 rounded-xl border border-amber-500/40 bg-amber-950/20 text-amber-300 text-sm max-w-3xl mx-auto shadow-[0_0_20px_rgba(245,158,11,0.1)]">
+        {topAnnouncements?.map(({ id, message, priority }) => (
+          <div key={id} className={`mb-6 p-4 rounded-xl border text-sm max-w-3xl mx-auto ${(priorities[priority] ?? priorities.info).classes}`}>
             📢 <strong>E&apos;lon:</strong> {message}
           </div>
         ))}
@@ -81,18 +91,18 @@ export default async function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {toolRows?.map((tool) => (
+            {tools?.map((tool) => (
               <div key={tool.id} className="bg-[#03060d] border border-emerald-500/20 rounded-xl p-5 flex flex-col justify-between hover:border-amber-500/40 transition-all">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-sm font-bold text-white flex items-center gap-2">
                       <TerminalIcon className="w-4 h-4 text-emerald-400" /> {tool.name}
                     </h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">Reference</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">{tool.category ?? "Reference"}</span>
                   </div>
                   <p className="text-xs text-gray-300 mb-4 leading-relaxed">{tool.description}</p>
                 </div>
-                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="bg-[#080d1a] border border-emerald-500/30 p-2 rounded text-[11px] text-emerald-400 hover:border-emerald-400">Official documentation ↗</a>
+                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="bg-[#080d1a] border border-emerald-500/30 p-2 rounded text-[11px] text-emerald-400 hover:border-emerald-400">Open tool ↗</a>
               </div>
             ))}
           </div>

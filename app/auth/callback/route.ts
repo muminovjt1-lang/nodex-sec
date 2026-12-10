@@ -8,8 +8,15 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const db = await database();
   if (db && code) {
-    const { error } = await db.auth.exchangeCodeForSession(code);
-    if (!error) return go("/tasks");
+    const { data, error } = await db.auth.exchangeCodeForSession(code);
+    if (!error) {
+      const { data: profile } = await db.from("profiles").select("*").eq("id", data.user.id).maybeSingle();
+      if (profile?.account_status && profile.account_status !== "active") {
+        await db.auth.signOut({ scope: "local" });
+        return go("/login?notice=restricted");
+      }
+      return go("/tasks");
+    }
   }
   return go("/login?notice=confirmation");
 }
