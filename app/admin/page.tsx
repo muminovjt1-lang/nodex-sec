@@ -86,7 +86,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   }
 
   return (
-    <section className="page">
+    <section className="page max-w-7xl mx-auto px-6">
       <h1>Admin dashboard</h1>
       <nav aria-label="Admin sections" className="actions">
         {tabs.map((name) => <Link key={name} className="button" aria-current={name === tab ? "page" : undefined} href={url(name)}>{name}</Link>)}

@@ -82,7 +82,7 @@ export default function CyberTerminal() {
   };
 
   return (
-    <div className="w-full bg-[#080d1a] border border-slate-800 rounded-lg overflow-hidden font-mono text-sm">
+    <div className="w-full max-w-4xl mx-auto bg-[#0a0d14] border border-emerald-500/30 rounded-xl overflow-hidden shadow-[0_0_50px_rgba(16,185,129,0.15)] font-mono text-sm">
       <div className="bg-[#111622] px-4 py-3 border-b border-emerald-500/20 flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <div className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -92,9 +92,12 @@ export default function CyberTerminal() {
             <TerminalIcon className="w-3.5 h-3.5 text-emerald-400" /> nodex-interactive-shell
           </span>
         </div>
+        <div className="hidden sm:block text-xs text-emerald-400/70 bg-emerald-950/40 px-2.5 py-1 rounded border border-emerald-500/20">
+          STATUS: SIMULATION
+        </div>
       </div>
 
-      <div className="p-6 h-72 overflow-y-auto break-words space-y-3 bg-[#05070c]/90">
+      <div className="p-6 h-80 overflow-y-auto break-words space-y-3 bg-[#05070c]/90">
         {logs.map((log) => (
           <div key={log.id} className="leading-relaxed">
             {log.type === "input" && (

@@ -28,3 +28,9 @@ The five seed challenges keep their original answers for compatibility. Those an
 ## Vercel
 
 Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the intended deployment environments. If you set the reserved `SUPABASE_SERVICE_ROLE_KEY`, set it as a sensitive server-only variable, without the `NEXT_PUBLIC_` prefix. Add each intended deployed domain's `/auth/callback` to the Supabase Auth allowlist and redeploy after configuring the environment.
+
+## Expanded training dataset
+
+Existing Nodex projects should run `supabase/migrations/20261210000000_restore_training_dataset.sql` once in the Supabase SQL Editor or apply it with their usual migration workflow. Fresh projects get the same dataset from `supabase/schema.sql`. The migration is safe to rerun and preserves earlier challenges, solves, BAL, and edits to seeded records.
+
+To include an inline lab artifact in the admin editor, put it after a blank line and a line reading `Practice artifact:` in the challenge description. The challenge modal presents that block separately.

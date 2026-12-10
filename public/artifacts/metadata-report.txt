@@ -4,3 +4,8 @@ GPSLatitude: 41.5500 N
 GPSLongitude: 60.6333 E
 Answer format: NODEX{0s1nt_g03_<city>}
 Use the lowercase English name of the city at these coordinates.
+
+Gazetteer extract (latitude, longitude)
+41.5500 N, 60.6333 E | Urganch
+41.3783 N, 60.3639 E | Khiva
+42.4619 N, 59.6166 E | Nukus

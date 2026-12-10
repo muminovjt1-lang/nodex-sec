@@ -78,7 +78,7 @@ export default function BirdFlockCanvas() {
         const dy = b.y - mouseRef.current.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 180) {
+        if (dist > 0 && dist < 180) {
           const force = (180 - dist) / 180;
           b.vx += (dx / dist) * force * 1.3;
           b.vy += (dy / dist) * force * 1.3;
@@ -130,5 +130,5 @@ export default function BirdFlockCanvas() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-0" />;
+  return <canvas aria-hidden="true" data-testid="flock-background" ref={canvasRef} className="fixed inset-0 pointer-events-none z-0" />;
 }
