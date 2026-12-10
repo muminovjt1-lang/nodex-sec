@@ -1,0 +1,4 @@
+Nodex offline binary strings report
+
+.rodata  format_hint = "ASCII hex"
+.rodata  challenge_marker = "4e 4f 44 45 58 7b 62 31 6e 34 72 79 5f 72 33 76 5f 67 64 62 5f 70 72 30 7d"

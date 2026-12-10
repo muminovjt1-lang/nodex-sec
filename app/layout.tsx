@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import { viewer } from "@/lib/data";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nodex Sec | Cyber Hub",
-  description: "Personal Cybersecurity Portfolio and Tools",
+  title: "Nodex Sec | Security Club",
+  description: "Cybersecurity training, CTF challenges, and club write-ups.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { profile } = await viewer();
   return (
-    <html lang="uz">
-      <body className="bg-[#03060d] text-gray-100 font-mono min-h-screen flex flex-col selection:bg-emerald-500 selection:text-black">
-        {/* Barcha sahifalar uchun ota konteyner - ortiqcha header/footer olib tashlandi, faqat children qoldi */}
-        <main className="flex-grow w-full">
-          {children}
-        </main>
+    <html lang="en">
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Navbar profile={profile} />
+        <main id="main-content" className="container">{children}</main>
+        <footer className="site-footer">Nodex Security Club · Al-Khwarizmi IT School</footer>
       </body>
     </html>
   );

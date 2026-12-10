@@ -1,0 +1,9 @@
+Nodex offline browser snapshot
+
+Captured response metadata for training.nodex.invalid
+Status: 200
+Content-Type: text/plain
+Set-Cookie: theme=dark; Path=/
+Set-Cookie: lab_marker=Tk9ERVh7dzNiXzN4cDEwMXRfbTRzdDNyfQ==; HttpOnly; Path=/
+
+The captured lab marker uses Base64. Decode its value.

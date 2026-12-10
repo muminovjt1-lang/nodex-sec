@@ -1,0 +1,9 @@
+Nodex synthetic packet capture export
+
+Frame 1: 192.0.2.20 → 198.51.100.30 | TCP | connection established
+Frame 2: 192.0.2.20 → 198.51.100.30 | HTTP | request metadata
+Host: training.nodex.invalid
+Accept: text/plain
+X-Lab-Marker: Tk9ERVh7cDRjazN0X3NuMWZmM3JfMjAyNn0=
+
+Frame 3: 198.51.100.30 → 192.0.2.20 | HTTP | 200 OK

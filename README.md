@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nodex Security Club
 
-## Getting Started
+Next.js App Router with Supabase Auth and Postgres.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Run `npm ci`.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the Supabase project. `SUPABASE_SERVICE_ROLE_KEY` is reserved for server-only maintenance. Milestone 1 uses authenticated RLS and RPC calls and does not require this key at runtime.
+3. Run `supabase/schema.sql` once in the Supabase SQL Editor on a project without a Nodex schema. It creates and seeds the schema in a single transaction.
+4. In Supabase Auth URL Configuration, set the canonical Site URL and allow the exact confirmation callback URLs, including `http://localhost:3000/auth/callback` for local use and `https://YOUR-DOMAIN/auth/callback` for production. With email confirmation enabled, open the link in the same browser where registration started.
+5. Run `npm run dev`.
+
+## First admin
+
+Register and confirm the first admin account, then use the Supabase SQL Editor to assign its role. Replace the sample handle with the verified handle of that account.
+
+```sql
+update public.profiles
+set role = 'admin'
+where handle = 'your_verified_handle'
+returning handle, role;
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use the dashboard to manage challenges, write-ups, announcements, roles, BAL adjustments, and failed submissions. Deleting a challenge removes it from the public and management views while preserving its solve and audit history. Failed flags are visible only to admins. Successful flags are redacted from submission logs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The five seed challenges keep their original answers for compatibility. Those answers were previously published. Replace their flags and linked practice reports before using them for a scored event. Rotate any old demo admin passwords reused elsewhere.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Vercel
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the intended deployment environments. If you set the reserved `SUPABASE_SERVICE_ROLE_KEY`, set it as a sensitive server-only variable, without the `NEXT_PUBLIC_` prefix. Add each intended deployed domain's `/auth/callback` to the Supabase Auth allowlist and redeploy after configuring the environment.

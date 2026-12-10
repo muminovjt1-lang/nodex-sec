@@ -1,0 +1,6 @@
+Nodex synthetic EXIF export
+
+GPSLatitude: 41.5500 N
+GPSLongitude: 60.6333 E
+Answer format: NODEX{0s1nt_g03_<city>}
+Use the lowercase English name of the city at these coordinates.
